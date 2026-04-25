@@ -1,0 +1,28 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "installCommand": "echo 'static site, no install required'",
+  "buildCommand": "echo 'no build step'",
+  "outputDirectory": ".",
+  "redirects": [
+    { "source": "/cv-cristiano-cavo-it.pdf", "destination": "https://cavo.tokyo/cv-full-it.pdf", "permanent": true },
+    { "source": "/cv-cristiano-cavo-en.pdf", "destination": "https://cavo.tokyo/cv-full-en.pdf", "permanent": true },
+    { "source": "/(.*)", "destination": "https://cavo.tokyo/$1", "permanent": true }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+      ]
+    },
+    {
+      "source": "/index.html",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
+      ]
+    }
+  ]
+}
